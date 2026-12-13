@@ -1,0 +1,80 @@
+{
+  "participants": 0,
+  "images": 55,
+  "houses": 11,
+  "planned": 60,
+  "missing": {
+    "refusal": 5
+  },
+  "images_with_three": 0,
+  "none": 0,
+  "chosen": {
+    "A": 0,
+    "A0": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0
+  },
+  "agreement": {
+    "realism": null,
+    "instruction": null,
+    "scale_error": null,
+    "blocked": null
+  },
+  "scores": {
+    "A": {
+      "realism": null,
+      "instruction": null,
+      "scale_error": null,
+      "blocked": null
+    },
+    "A0": {
+      "realism": null,
+      "instruction": null,
+      "scale_error": null,
+      "blocked": null
+    },
+    "B": {
+      "realism": null,
+      "instruction": null,
+      "scale_error": null,
+      "blocked": null
+    },
+    "C": {
+      "realism": null,
+      "instruction": null,
+      "scale_error": null,
+      "blocked": null
+    },
+    "D": {
+      "realism": null,
+      "instruction": null,
+      "scale_error": null,
+      "blocked": null
+    }
+  },
+  "D-A": {
+    "realism": null,
+    "instruction": null,
+    "scale_error": null,
+    "blocked": null
+  },
+  "B-A": {
+    "realism": null,
+    "instruction": null,
+    "scale_error": null,
+    "blocked": null
+  },
+  "C-A": {
+    "realism": null,
+    "instruction": null,
+    "scale_error": null,
+    "blocked": null
+  },
+  "A-A0": {
+    "realism": null,
+    "instruction": null,
+    "scale_error": null,
+    "blocked": null
+  }
+}
