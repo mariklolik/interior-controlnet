@@ -1,0 +1,4 @@
+{"check": 1, "streak": 0, "decision": {"deteriorated": false}}
+{"check": 2, "streak": 0, "decision": {"deteriorated": false}}
+{"check": 3, "streak": 1, "decision": {"deteriorated": true}}
+{"check": 4, "streak": 2, "decision": {"deteriorated": true}}

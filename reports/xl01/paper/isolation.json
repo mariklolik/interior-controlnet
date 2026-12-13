@@ -1,0 +1,43 @@
+{
+  "denied": 4,
+  "checkpoint": "536462107e37acb193d3f43914efc10b55274aec50c16a239099bb2316c852d3",
+  "count": 4,
+  "rows": [
+    {
+      "id": "da41c0e0-e010-4fd4-a54b-e884e29d8e18_1",
+      "seed": 3538652152,
+      "scale": 1.0,
+      "raw": "e0ec2f8e9d3b4f9569b1aeaf37c7c8664a26b5e7fa53a9988888b00a0ad8e495",
+      "out": "4ac90792c441f239783c1bd1a4d7f3f81070cf2f289ba1415e18d90f0718cc53",
+      "raw_equal": true,
+      "out_equal": true
+    },
+    {
+      "id": "7f0b281d-ccbf-4d7c-91a0-103ff95f0a90_1",
+      "seed": 3598846004,
+      "scale": 1.0,
+      "raw": "a31212c9033c267dac4ef5599c05cfda106c2ed1f3ab89ab36bc60657f67fec8",
+      "out": "8a2b7a6ed4fc497fbd91eb5d848e38516568f94d512e23af254077b874b5449a",
+      "raw_equal": true,
+      "out_equal": true
+    },
+    {
+      "id": "c5cb9f35-ecb4-4761-ba65-f0e5b10bd40d_0",
+      "seed": 931388664,
+      "scale": 1.0,
+      "raw": "7dab178a98b410eaa7c76e12e377c37acd5fa42958950581687b1aaaf2136c83",
+      "out": "07ba9463fba58ac98935a102671a9b5b429b7b23845f1107ae187c6e243c69bf",
+      "raw_equal": true,
+      "out_equal": true
+    },
+    {
+      "id": "0aad3aa3-ec12-49a0-b7cf-548d42b0b12b_0",
+      "seed": 504787165,
+      "scale": 1.0,
+      "raw": "fdee30fa9b59bf905d32e35229fd235a82244729a60247bcc5c39cbada32ac85",
+      "out": "543698f8ef21e8ecc700889fc8359b50b78b3f4dff9bd720277fe9fcfa804fe4",
+      "raw_equal": true,
+      "out_equal": true
+    }
+  ]
+}
