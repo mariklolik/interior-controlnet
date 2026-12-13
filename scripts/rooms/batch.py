@@ -86,7 +86,7 @@ def write(path,value):
     save(path,json.dumps(value,ensure_ascii=False).encode())
 
 
-def process(root,samples,port,revision,workers=4):
+def process(root,samples,port,revision,workers=4,inflight=8,prior=None):
     os.umask(0o077)
     root.mkdir(parents=True,exist_ok=True,mode=0o700)
     root.chmod(0o700)
@@ -117,22 +117,26 @@ def process(root,samples,port,revision,workers=4):
             raise ValueError('model changed')
         write(cfg,config)
         write(inputs,samples)
-        rows=[]
-        hashes={}
+        rows=list(prior or [])
+        if [r['source'] for r in rows]!=samples[:len(rows)] or any(r['version']!=version for r in rows):
+            raise ValueError('previous batch')
+        hashes={r['input_sha256']:r['sample_id'] for r in rows if 'input_sha256' in r and 'duplicate_of' not in r}
         def persist(row):
             write(registry/(row['sample_id']+'.json'),row)
+        from itertools import cycle
+        endpoints=cycle(port if isinstance(port,list) else [port])
         def classify(row,png):
-            result=predict(png,port)
+            result=predict(png,next(endpoints))
             if result.get('input_sha256',row['input_sha256'])!=row['input_sha256']:
                 raise ValueError('input changed')
             result.pop('raw_sha256',None)
             result.pop('size',None)
             row.update(result)
             persist(row)
-        with ThreadPoolExecutor(workers) as pool,ThreadPoolExecutor(workers) as inference:
-            for start in range(0,len(samples),32):
+        with ThreadPoolExecutor(workers) as pool,ThreadPoolExecutor(inflight) as inference:
+            pending=[]
+            for start in range(len(rows),len(samples),32):
                 jobs=[]
-                pending=[]
                 for s in samples[start:start+32]:
                     sid=hmac.digest(secret,str(s['image_id']).encode(),'sha256').hex()[:32]
                     path=registry/(sid+'.json')
@@ -159,9 +163,11 @@ def process(root,samples,port,revision,workers=4):
                         persist(row)
                     elif job:
                         save(cache/(sid+'.png'),png)
+                        if len(pending)>=2*inflight:
+                            pending.pop(0).result()
                         pending.append(inference.submit(classify,row,png))
-                for task in pending:
-                    task.result()
+            for task in pending:
+                task.result()
         return rows
 
 
