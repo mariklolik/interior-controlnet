@@ -67,6 +67,9 @@ def pin(cpus):
 
 def render(archives, source, out, views, focus):
     from render import render_house
+    from shapely.errors import GEOSException
+    from zipfile import BadZipFile
+    from cv2 import error as DecodeError
     start = time.monotonic()
     out.mkdir(exist_ok=True)
     try:
@@ -76,8 +79,8 @@ def render(archives, source, out, views, focus):
         if focus:
             assert any(o['kind']==focus and o['eligible'] for o in r['frames'][0]['openings'])
         status = dict(layout=layout_key(r['boxes']), hashes=[f['sha256'][k] for f in r['frames'] for k in ('x','y')])
-    except ValueError as exc:
-        status = dict(error=str(exc)[:240])
+    except (ValueError, KeyError, TypeError, IndexError, BadZipFile, GEOSException, DecodeError) as exc:
+        status = dict(error=str(exc)[:240], exception=type(exc).__name__)
     return dict(seconds=round(time.monotonic()-start,3), peak_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024, **status)
 
 
@@ -115,7 +118,7 @@ def assemble(root, archives, workers, pilot):
                 continue
             folder = root/split
             folder.mkdir(exist_ok=True)
-            excluded = {a['source'] for a in history if a['phase']==i}
+            excluded = {a['source'] for a in history if phases[a["phase"]][2:] == (views,focus)}
             candidates = iter(s for s in sources if s not in used and s not in excluded)
             jobs = deque()
             while counts[i] < target:
@@ -146,6 +149,7 @@ def assemble(root, archives, workers, pilot):
                 register(row)
                 log.write(lines([row]))
                 log.flush()
+                history.append(row)
                 print(time.strftime('%F %T'), i, counts[i], s, row.get('error','ok'), row['seconds'], flush=True)
             for _, out, future in jobs:
                 future.get()
