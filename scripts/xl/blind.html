@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>Оценка меблировки</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:20px;max-width:1230px;font:16px/1.35 system-ui;color:#192f34;background:#f3f5f2}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(23px,3vw,32px);font-weight:620;letter-spacing:-.03em;margin:0}
+h2{font-size:17px;margin:6px 0 10px}
+p{margin:8px 0 14px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{background:white;border-radius:12px;padding:12px;box-shadow:0 1px 3px #162b3212}
+article:first-child{background:#e2eee8}
+img{width:100%;display:block;cursor:zoom-in;border-radius:6px}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:15px}
+button,select{font:inherit;border:1px solid #94aba7;background:white;color:#163235;border-radius:7px;padding:6px;cursor:pointer}
+button{padding:9px 16px}
+button.primary{background:#126553;color:white;border-color:#126553}
+button:disabled{opacity:.5;cursor:default}
+footer{padding:12px 0;background:#f3f5f2}
+#progress,#message{font-weight:620;color:#126553}
+#message{color:#993d22}
+#goal{font-size:19px}
+dialog{background:transparent;border:0;padding:0;max-width:96vw}
+dialog img{width:min(86vh,94vw);cursor:zoom-out}
+dialog::backdrop{background:#051f23d9}
+small{color:#47615f}
+@media(max-width:890px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){main{grid-template-columns:1fr}body{padding:12px}}
+</style></head>
+<body>
+<header><h1>Оценка меблировки</h1><span id="progress"></span></header>
+<p id="goal"></p>
+<main id="cards"></main>
+<p id="message" role="alert"></p>
+<footer>
+<label>Какой вариант лучше всего решает задачу? <select id="best"></select></label>
+<div class="line"><button id="prev">Назад</button><button id="next" class="primary">Дальше</button></div>
+</footer>
+<small>Оцените комнаты самостоятельно. Один участник заполняет форму один раз. Форма работает без сети. Скачайте файл в конце опроса. Он содержит только ответы и случайные коды. Если закрыть страницу до скачивания, ответы пропадут.</small>
+<dialog id="zoom"><img id="large" alt="Увеличенное изображение"></dialog>
+<script>
+const data=SURVEY_DATA
+const el=id=>document.getElementById(id)
+const random=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296
+function shuffle(items){
+  for(let i=items.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1))
+    ;[items[i],items[j]]=[items[j],items[i]]
+  }
+}
+const answers={},choices={}
+const respondent=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+shuffle(data.groups)
+for(const group of data.groups)shuffle(group.images)
+const binary=[['1','Да'],['0','Нет']]
+const uncertain=[...binary,['-1','Неясно']]
+const fields=[
+ ['Реалистичность',[1,2,3,4,5].map(x=>[x,x])],
+ ['Задание выполнено?',binary],
+ ['Есть ошибка масштаба?',uncertain],
+ ['Проход перекрыт?',uncertain]
+]
+let index=0
+function options(select,values,value){
+  select.replaceChildren(new Option('Оцените',''))
+  for(const [code,label] of values)select.add(new Option(label,code))
+  select.value=value??''
+}
+function show(){
+  el('message').textContent=''
+  const group=data.groups[index]
+  if(!group){
+    el('message').textContent='Нет доступных вариантов для оценки.'
+    document.querySelector('footer').hidden=true
+    return
+  }
+  el('progress').textContent='Комната '+(index+1)+' из '+data.groups.length
+  el('goal').textContent=group.goal+' Сохраните планировку и свободный проход.'
+  el('cards').replaceChildren()
+  const labels=[]
+  for(const [n,token] of [group.source,...group.images].entries()){
+    const article=document.createElement('article')
+    const title=document.createElement('h2')
+    title.textContent=n?'Вариант '+n:'Исходная комната'
+    const image=new Image()
+    image.alt=title.textContent
+    image.src=token+'.png'
+    image.onclick=()=>{el('large').src=image.src;el('zoom').showModal()}
+    article.append(title,image)
+    el('cards').append(article)
+    if(!n){
+      const text=document.createElement('p')
+      text.textContent='1 означает явные искажения, 5 означает естественную фотографию. При оценке масштаба сравните мебель с дверями и стенами. Если оценить размер или проход невозможно, выберите «Неясно». Нажмите на фото, чтобы увеличить.'
+      article.append(text)
+      continue
+    }
+    labels.push([token,title.textContent])
+    answers[token]??=[null,null,null,null]
+    fields.forEach(([text,values],i)=>{
+      const label=document.createElement('label')
+      const select=document.createElement('select')
+      options(select,values,answers[token][i])
+      select.onchange=()=>answers[token][i]=select.value===''?null:Number(select.value)
+      label.append(text,select)
+      article.append(label)
+    })
+  }
+  options(el('best'),[...labels,['none','Ни один']],choices[group.source])
+  el('best').onchange=()=>choices[group.source]=el('best').value
+  el('prev').disabled=index===0
+  el('next').textContent=index===data.groups.length-1?'Скачать ответы':'Дальше'
+}
+el('zoom').onclick=()=>el('zoom').close()
+el('prev').onclick=()=>{index--;show();scrollTo(0,0)}
+el('next').onclick=()=>{
+  const group=data.groups[index]
+  const blank=[...document.querySelectorAll('select')].find(x=>x.value==='')
+  if(blank){
+    el('message').textContent='Заполните все поля, включая выбор варианта.'
+    blank.focus()
+    return
+  }
+  if(index<data.groups.length-1){index++;show();scrollTo(0,0);return}
+  const out=JSON.stringify({survey:data.survey,respondent,answers,choices})
+  const link=document.createElement('a')
+  link.download='ratings-'+respondent+'.json'
+  link.href=URL.createObjectURL(new Blob([out],{type:'application/json'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  el('message').textContent='Проверьте, что файл с ответами сохранён.'
+}
+show()
+</script></body></html>
