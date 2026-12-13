@@ -17,3 +17,4 @@ _system/
 .front/
 archives/
 __pycache__/
+!scripts/front/SHA256SUMS
