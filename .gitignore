@@ -20,3 +20,4 @@ __pycache__/
 !scripts/front/SHA256SUMS
 !scripts/editor/SHA256SUMS
 !scripts/metrics/SHA256SUMS
+!scripts/study/blind.html

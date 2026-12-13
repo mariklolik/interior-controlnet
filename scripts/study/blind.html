@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Комнаты • оценка</title>
+<style>body{background:#12232e;color:white;font:18px system-ui;max-width:1060px;margin:4vh auto}img{width:48%}button,select{font:inherit;margin:5px;padding:8px}button{background:#a4eadb;border:0;border-radius:4px}</style>
+<h1>Оценка меблировки</h1><p>Слева исходная комната, справа результат. Оцените изображение справа.</p>
+<img id="x" alt="Исходная комната"> <img id="y" alt="Результат">
+<p>Насколько результат похож на фотографию? 1 означает явные искажения, 5 означает естественный снимок.
+<select id="real"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p>Комната обставлена и планировка сохранена? <select id="task"><option></option><option value="1">Да</option><option value="0">Нет</option></select></p>
+<button onclick="go(-1)">Назад</button><span id="pos"></span><button onclick="go(1)">Дальше</button><button onclick="download()">Скачать CSV</button>
+<script>
+const ids=TOKENS, answers={}, el=id=>document.getElementById(id)
+let index=0
+function save(){answers[ids[index]]=[el('real').value,el('task').value]}
+function go(d){
+ if(d)save()
+ index=Math.max(0,Math.min(ids.length-1,index+d))
+ const id=ids[index]
+ el('x').src=id+'_x.png'
+ el('y').src=id+'.png'
+ el('real').value=answers[id]?.[0]||''
+ el('task').value=answers[id]?.[1]||''
+ el('pos').textContent=(index+1)+' / '+ids.length
+}
+function download(){
+ save()
+ const missing=ids.findIndex(id=>!answers[id]?.every(Boolean))
+ if(missing>=0){alert('Заполните оба поля для примера '+(missing+1));return}
+ const csv=['token,realism,instruction',...ids.map(id=>[id,...answers[id]].join(','))].join('\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+ a.download='ratings.csv'
+ a.click()
+}
+go(0)
+</script></html>
