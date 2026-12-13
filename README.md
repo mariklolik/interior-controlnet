@@ -1,10 +1,33 @@
 # Сохранение планировки при виртуальной меблировке
 
-Сравниваем общий редактор SD 1.5 с четырьмя вариантами управления по пустой комнате X. Режим A получает только X и текст, B дополнительно получает глубину, C контуры, D обе карты. Y показывает одну возможную расстановку. Оцениваем видимые поверхности, успешность меблировки и реалистичность по отдельности.
+[**Открыть отчёт в браузере**](https://mariklolik.github.io/interior-controlnet/) · [Скачать ноутбук](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/interior_controlnet.ipynb) · [Все материалы](https://github.com/mariklolik/interior-controlnet/releases/tag/v1.0.0)
+
+На 3 900 синтетических парах 3D-FRONT проверили, как глубина и контуры влияют на виртуальную меблировку. Обучили один редактор на основе SD 1.5. На двух тестах получили 4 800 изображений для 300 квартир. Для каждого входа использовали четыре режима и три одинаковых seed.
+
+**Две карты лучше всего сохраняют границы комнаты, но комната часто остаётся пустой.** На основном тесте детектор нашёл подходящую мебель в 286 из 600 кадров без карт и только в 6 из 600 с обеими картами. Сравнение реалистичности требует слепых оценок людей.
+
+| Режим | Boundary F1 ↑ | AbsRel ↓ | Детектор мебели |
+|---|---:|---:|---:|
+| A · Без карт | 0,080 | 0,151 | 47,7% |
+| B · Глубина | 0,327 | 0,057 | 4,0% |
+| C · Контуры | 0,423 | 0,057 | 3,2% |
+| D · Обе карты | 0,536 | 0,035 | 1,0% |
+
+Слева направо — пустая комната X, эталонная расстановка Y, затем A, B, C и D. В первых двух строках детектор принял участок с рисунком на полу за возможную мебель. Это примеры для разбора ошибок.
+
+![Одинаковые входы для четырёх вариантов](docs/figures/hits.jpg)
+
+### Материалы для скачивания
+
+- [Комплект для пересчёта отчёта](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/report.zip) · [HTML](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/interior_controlnet.html) · [Превью пар и разметки](docs/figures/front_v2.jpg)
+- [LoRA и входная проекция](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/editor.zip) · [Лицензия модели](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/LICENSE-SD.txt) · [Описание изменений](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/NOTICE.txt)
+- [Сводка](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/summary.csv) · [Все измерения](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/results.csv) · [Парные сравнения и интервалы](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/contrasts.csv) · [Габариты](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/dimensions.csv)
+- [Анкета для слепой оценки](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/blind.zip). Участникам отправляйте только эту ссылку. В полном комплекте есть ключ.
+- [Протокол](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/protocol.yaml) · [Конфигурация](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/final_config.yaml) · [Контрольные суммы](https://github.com/mariklolik/interior-controlnet/releases/download/v1.0.0/SHA256SUMS)
+
+Реальные фотографии объявлений в исследовании не использовались. В релизе есть примеры синтетических изображений. Полные исходные архивы сцен и все тестовые PNG в него не входят.
 
 [Ход работы](контекст/Текущее%20состояние.md) · [План](docs/superpowers/plans/2026-12-13-interior.md)
-
-Репозиторий содержит код и безопасные отчёты. Данные, веса, журналы и результаты запусков хранятся отдельно. Внешняя публикация и передача изображений во внешние API исключены.
 
 ## Как открыть результат
 
