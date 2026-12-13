@@ -78,6 +78,9 @@ def render(archives, source, out, views, focus):
         assert len(r['frames']) == views and r['house_id'] == Path(source).stem
         if focus:
             assert any(o['kind']==focus and o['eligible'] for o in r['frames'][0]['openings'])
+            if not any(o["kind"]==focus and o["eligible"] and o["visible_fraction_y"]>=.74 and all(4<x<507 and 4<y<507 for x,y in o["polygon_px"]) for o in r["frames"][0]["openings"]):
+                if (out.parents[1]/"review1").exists():
+                    raise ValueError("partial_opening")
         status = dict(layout=layout_key(r['boxes']), hashes=[f['sha256'][k] for f in r['frames'] for k in ('x','y')])
     except (ValueError, KeyError, TypeError, IndexError, BadZipFile, GEOSException, DecodeError) as exc:
         status = dict(error=str(exc)[:240], exception=type(exc).__name__)
@@ -85,7 +88,7 @@ def render(archives, source, out, views, focus):
 
 
 def remaining(sources, history, phase):
-    excluded = {a["source"] for a in history if phase < 4 or a["phase"] == phase or "error" not in a}
+    excluded = {a["source"] for a in history if a.get("review") or phase < 4 or a["phase"] == phase or "error" not in a}
     return (s for s in sources if s not in excluded)
 
 
