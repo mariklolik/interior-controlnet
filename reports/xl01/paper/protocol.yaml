@@ -1,0 +1,90 @@
+study: xl01
+source: independent01, new holdout 100 new apartments by type, seed 20261214
+frozen:
+  data/xl01/pool.jsonl: 3d23806e4be407562ee714ae5d0ea347bb32d742fa271821ea564d47021fdc46
+  data/xl01/train.jsonl: ff12a74c4a1f063071099def8caf5cd1dc004c0e0968c34e7a16b0fc64123afc
+  data/xl01/calibration.jsonl: 4a989cf0be35a1d43fa6cb44ab33848f28a2bee8766d3b8f0d62ce73f432d800
+  data/xl01/validation.jsonl: d1424a2bd8cbc7d73387e1122a633d936d0fc48800fd3a589973a3027db2105e
+  data/xl01/preview.jsonl: 86c0680be4e84057348394957b88fa26d9c26ba5816b7165bda801bcc4f3e12f
+  data/xl01/tune.jsonl: dbc52a6b0e728084c171d3a3c38dabe7df2ef9f9e94f9096c44ecc4e0b2af104
+  data/xl01/compare.jsonl: 6c5be5c1c2f61bfd511b90b534d6830d10c681c39e6e8ada460817e8b6e9991f
+  data/xl01/test.jsonl: d26b308a0b8ceeef232b389d05619ae61b8f55a68fd5964b7ac8e3ab4e580794
+  reports/xl01/_system/training/hash.sha256: 1fa958e588a4ae0890ad2cd23d98b8d8b31fd7b0aaa9446e2d5f7f17238c2dec
+  data/front_v2/independent01/_system/manifest.json: 2570c4eb25c9162ca9cc8b4188a09306c7364a4785edba667a5a35e7602776af
+  data/xl01/_system/holdout_manifest.json: 0aa7a24d11aed33c7607e4cb4688d4023b04dbc1dff21fbd3936281523cb8eee
+train:
+  n: 890
+  homes: 518
+  rank: 16
+  alpha: 16
+  dropout: 0.05
+  epochs: 3
+  checks: 6
+  batch: 8
+  lr: 5.0e-05
+  weight_decay: 0.01
+  warmup: 0.05
+  text_dropout: 0.1
+  optimizer: AdamW cosine
+  fp: bf16, fp32 vae loss and trainables
+  loss: region + 0.1 exterior
+  pilot: 100 steps on 16, fixed-noise, compare MSE; clean initialization after pilot
+commands: scripts.xl
+architecture: 9-channel SDXL Inpainting, attention LoRA
+settings:
+  steps: 25
+  cfg: 6.0
+  strength: 0.95
+  scheduler: EulerDiscrete
+  resolution: 1024
+  feather: 7
+  prompts:
+  - Interior photograph of the same bedroom, one made bed with pillows and a duvet,
+    realistic texture, resting on the floor, natural contact shadows, consistent lighting,
+    clear path to the door.
+  - Interior photograph of the same living room, one upholstered two-seat sofa with
+    armrests and seat cushions, realistic texture, resting on the floor, natural contact
+    shadows, consistent lighting, clear path to the door.
+  - Interior photograph of the same dining room, a dining table with chairs, realistic
+    texture, resting on the floor, natural contact shadows, consistent lighting, clear
+    path to the door.
+  negative: empty, vacant, empty room, unfurnished, blurry, floating, fused objects,
+    distorted proportions, plastic, toy, sketch, text, watermark, people, blocked
+    doorway
+  seed: sha256(interior-v1|house_id|view|repeat)[:8] base16
+  repeat:
+  - 0
+  - 1
+  - 2
+  - 3
+thresholds:
+  furniture_area: 0.02
+  change: 12
+  visible_furniture: 0.9
+  boundary: 0.85
+  pixels: 5
+  absrel: 0.1
+  dimension_median: 0.15
+  object_guard: 6
+  passage_m: 0.8
+  realism: -0.2
+  furnishing_margin: -0.05
+metrics: OneFormer X and output, ZoeDepth independent scale disjoint tiles, spatial
+  LPIPS, SigLIP proxy. Geometry reliable only if X/Y pass thresholds at 90% coverage.
+analysis: D-A primary, B-A and C-A exploratory, A-A0 training. Equal means per home,
+  paired 5000 bootstrap percentile, nulls excluded per metric. Refusal and errors
+  fail furnishing.
+accept: D-A lower BF1>0, upper AbsRel<0, pass reliable absolute targets, furnishing
+  lower >= -0.05, human realism lower > -0.2. Missing evidence open. LoRA also needs
+  lower furnishing gain >0.
+choices: 12 ordered tune houses, repeat 0. Compare 0.5/1 each check, rank reliable
+  geometry then success, furnishing, lower AbsRel, earlier. Stop on two checks below
+  best. Keep diagnostic if none pass.
+grid: 20 tune houses 12:32, 5 folds by index mod 5, one repeat. Shared scales .2/.4
+  x starts 0/.6 for B/C/D. Maximize minimum furnished, mean BF1, lower AbsRel. Additional
+  raw vs edited maps on 4 tune.
+comparison: 30 validation houses, 4 repeats A0, wide, A-D. E0 historical masks unavailable,
+  omit historical reconstruction. Test 100 and private transfer 30 x4x5, repeat means.
+  Blind first 12 by hash repeat 0.
+limits: up to 12 h, 6 H100 if available, 1.52-2.44 s per synthetic image batch4, peak
+  36530 MiB, allow 12 GPU-hours and 150 GB, no human responses assumed

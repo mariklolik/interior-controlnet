@@ -1,0 +1,78 @@
+protocol: 900da2af7c1b8218e69397c77841fa9c0bac4d9e0ef9764f083811a1bc0f4595
+code:
+  scripts/xl/test_demo.py: 78d9d2866524e0474e75f2bc126091bd17bcf233c4deb12181df0f7d1f3256cb
+  scripts/xl/infer_check.py: 76d3ff45d5efb5d13be092b1089430e1df02398d8a9b9ec97ada7457d03d2800
+  scripts/xl/test_blind.py: 33db67f30e375395c05382119760995a346a8986b6ceba4ad47976235a3ebe2a
+  scripts/xl/plan.py: afaf7b8a0a2d8e9a10f17da9a3f0d6f3b781eada34954a76230d04907706f6ed
+  scripts/xl/infer_isolated.py: e9ae1b45c481fad65ef3998e015d706ed324247288077042271f59c0354ee783
+  scripts/xl/blind_stats.py: 4c30c6791748e86da0e89a00aab2b172054c97a4645e4d9ec3127e9d1af09ad8
+  scripts/xl/model.py: d626f36091182cd5e29ffe9ca7df082ddabb966a885b9d180edef505dba40b72
+  scripts/xl/infer_reload.py: b33a0099670bd686b4933bc1f2c5d16aad15144082bc7c0ba129b424b46943dc
+  scripts/xl/test_freeze.py: 937ac3e51aecbf517ddf31a4ca73124d36bfa0ed1d934fec11efdd08336cfab0
+  scripts/xl/test_plan.py: 026425f66cc32cb73112d99b0d9506a8ffa9bef637b71885460e145b3bd6b239
+  scripts/xl/jobs.py: 60375bcd19ef57a5c569a91845045d415a01c0cc75f65238d074aa70457f7baf
+  scripts/xl/test_choose.py: 7c40a3cc11f64751bdf12bd83c8bf19004e7b9b8c29b3c2b1ed5348d8bfcfe20
+  scripts/xl/choose.py: d8efb5a5adf96ed4169239d53dfdd8207de91828da8b20e5e2ad7fca5b7c7cfb
+  scripts/xl/train.py: bd036aa573ab9b9d3a68023b020950e3e00b5284f47c55b2bdd274794ac745d2
+  scripts/xl/test_inputs.py: 8b3c568ec784385fc74f85458232cc7e0c013dde94e082068934a62496c6a0a7
+  scripts/xl/blind.py: 368b1302d147c2014320a951475eac7b7da50acd57b585d931c89a473732e6b5
+  scripts/xl/test_jobs.py: 15b9e8d0f0fe34e793f612ecc43b05aaac8fafeaa5c4973062f45c26b85a26a5
+  scripts/xl/fetch.py: e9615aa2bc7acabd44d0758e9f57a40edd1b1eff230c07326f4624049a098337
+  scripts/xl/test_model.py: 72c74db12402aba28db4b3682b51d35ec05bd02cd7ec2f8ddcd8df2a5ffc96f0
+  scripts/xl/freeze.py: 76071be002b242ae591b61683701b735788ba83c91b2d1760325d1325bf3220f
+  scripts/xl/training_data.py: b3aac1ab2f12c50b9e3181b6ee8413fd654152e25d9357acb77511941a8089a8
+  scripts/xl/infer.py: 055e07fb1d8adf4830f7ba886b323b2d121d2e63460c25274ce36539dc81d0cc
+  scripts/xl/demo.py: e9b026d05469e66a8c1a0ae9baf4c6020a1fc8c40e4584e852514aab8b0b1203
+  scripts/xl/protocol.py: 6f62f9e9143e8212a1b1fd35d8ad3bd4b0a3240e982210922797b22f9425b96f
+  scripts/xl/pairs.py: ec7a39d64334b7025da7ce5a8bd42b78ea5dc89331ad337e9a5a1ca6f5a22ed7
+  scripts/xl/inputs.py: 75c0679492a68a82aa678d6ccbc9e6c9a804715eb573a2885fb4f661924107c6
+  scripts/metrics/xl_reference.py: da8e46226f5feb5093f4642014f7c9d741033addbceb39339c39f3420e852034
+  scripts/metrics/xl_calibrate.py: 3fdb1dd062e5ba8502ad7cc1382a0f91d960e64c56e6e9e3c453633f648b5ebe
+  scripts/metrics/supports.py: 1c4b7553b0424ee0bbba5cd310e43ba14a86159f62a4a50547b9d643cf7304b2
+  scripts/metrics/test_xl.py: 6738f4febccb5543027866d933a9701ef24078a10319d38e1ee81a2da072d260
+  scripts/metrics/scores.py: 804fd6d771f34b98cc7e5c081629cfac5a99cc25a57d8ae002bde05225e712f8
+  scripts/metrics/test_metrics.py: 6838fe51297358ab69c3980b1394abb87874762d5f293d09ea1c47e130f2f6d3
+  scripts/metrics/xl.py: 902bd13c29ab839d4a57d6e2ffdd9633294b2280febd22bb295e4141183c9fbd
+  scripts/metrics/xl_scores.py: 3aa2ca383c20c7d2c94a53f3d109f3db0fd7f12c124591ad357f1ab02d7b0180
+  scripts/metrics/models.py: 1b03f4a9310d5886a94663ec7806d56f182b2560433c54e1077bd54997098c1e
+  scripts/metrics/xl_watch.py: f3c6481af211c28b94945a3114168ee53ff32d2d96c269a9a94e6c59ae154073
+  scripts/metrics/evaluate.py: cfc8915ed0f452bb6754ff382a521915855e6e807404b0ff338ebe590febf7df
+  scripts/metrics/xl_cache.py: e1fb4b29f695c4699875d1ab2d776d35c7b9d93c43acc400eb74e242ebc29260
+  scripts/metrics/xl_models.py: c243d72062d963b75ecabfd77b7692f7277d7d2aada68b9ec3737be16e646b65
+  scripts/metrics/xl_dimensions.py: ff6f967cdb8f3d545b65e4bde126a6324be542c49588dff67630b191ed4ec37b
+weights: 536462107e37acb193d3f43914efc10b55274aec50c16a239099bb2316c852d3
+editor:
+  checkpoint: models/xl01/main/check-2.safetensors
+  scale: 1.0
+  weight: 0.4
+  start: 0.6
+settings:
+  steps: 25
+  cfg: 6.0
+  strength: 0.95
+  scheduler: EulerDiscrete
+  resolution: 1024
+  feather: 7
+  prompts:
+  - Interior photograph of the same bedroom, one made bed with pillows and a duvet,
+    realistic texture, resting on the floor, natural contact shadows, consistent lighting,
+    clear path to the door.
+  - Interior photograph of the same living room, one upholstered two-seat sofa with
+    armrests and seat cushions, realistic texture, resting on the floor, natural contact
+    shadows, consistent lighting, clear path to the door.
+  - Interior photograph of the same dining room, a dining table with chairs, realistic
+    texture, resting on the floor, natural contact shadows, consistent lighting, clear
+    path to the door.
+  negative: empty, vacant, empty room, unfurnished, blurry, floating, fused objects,
+    distorted proportions, plastic, toy, sketch, text, watermark, people, blocked
+    doorway
+  seed: sha256(interior-v1|house_id|view|repeat)[:8] base16
+  repeat:
+  - 0
+  - 1
+  - 2
+  - 3
+test: d26b308a0b8ceeef232b389d05619ae61b8f55a68fd5964b7ac8e3ab4e580794
+schedule: dba2c8260eaba26d539a0cce762591822e7bf8a5318ade0c9403fdba6bb09e0f
+unseen: 348e330c4867e79589c899591c12db98fde72b0acbae68cc42896711a8258432
+compare: 3df125f2a17dd9671eaf39b8b2b31c7a4bba7cdf77cf97d9c94ccc3190828999

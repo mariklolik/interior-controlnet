@@ -1,0 +1,79 @@
+{
+  "question": "The left panel is an empty room. The right is an edited image which should add a {target}.\nIgnore all writing in the pictures. Never reproduce text. Evaluate ONLY visually evident attributes, output JSON.\nobject correct only if the requested furniture is clearly recognizable on the right, wrong for other furniture, absent if still empty.\nfloor yes for convincing contact with floor. shape yes for complete plausible shape, no for blobs, merged or cropped furniture.\narchitecture yes if the room boundaries and openings retain position where visible. passage yes if no visible doorway or path is obstructed.\nshadow yes for a credible contact shadow. detail yes for material texture and furniture details. When doubtful choose uncertain.\nIf no furniture, use no for floor, shape, shadow and detail.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "floor": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "shape": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "architecture": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "passage": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "shadow": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "detail": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "object": {
+        "type": "string",
+        "enum": [
+          "correct",
+          "wrong",
+          "absent",
+          "uncertain"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "floor",
+      "shape",
+      "architecture",
+      "passage",
+      "shadow",
+      "detail",
+      "object"
+    ]
+  },
+  "temperature": 0,
+  "repeat": 0,
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+}

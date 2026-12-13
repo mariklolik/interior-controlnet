@@ -1,0 +1,30 @@
+{
+  "seed": 20261214,
+  "blocked": 3045,
+  "available": 3768,
+  "target": {
+    "SecondBedroom": 5,
+    "LivingDiningRoom": 38,
+    "MasterBedroom": 23,
+    "Bedroom": 17,
+    "LivingRoom": 12,
+    "DiningRoom": 5
+  },
+  "attempted": 312,
+  "rejects": {
+    "no_room": 24,
+    "no_views": 43,
+    "unexpected character, expected a JSON value: line 1 column 2134894 (char 2134893)": 1,
+    "layout": 6,
+    "lamp_gap": 33,
+    "bad_texture": 2,
+    "quota": 101,
+    "xhash": 2
+  },
+  "heldout": "d26b308a0b8ceeef232b389d05619ae61b8f55a68fd5964b7ac8e3ab4e580794",
+  "rows": "4cea5028810169e474d78810304cb7d28cbea239df7e7f803d7ed579188f0f67",
+  "prior": "f9b6cf16760a3f48d2860f08bcfe53af0c3f909f2c890296dda44e4f99755e8c",
+  "blocked_sha256": "28662e0f694aa31aa4488529dbec6601e30de1405ad78e603eee98a0de6fcb77",
+  "candidates_sha256": "fbb405113a5ef9173bcb0840dc6ead07db4784fb2c67ef21aeb9033e5dd54bf3",
+  "code": "5454314acaf4a87b6f9a1ae525624a92cf8a4e4d03478b758049a6d61cb4a21d"
+}

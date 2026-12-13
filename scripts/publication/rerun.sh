@@ -31,6 +31,8 @@ front)
     ;;
 weights)
     mkdir -p "$sys/training"
+    mkdir -p "$sys/terms"
+    cp "$paper"/licenses/{FRONT.pdf,FUTURE.txt,SDXL.md} "$sys/terms/"
     hf download Intel/dpt-hybrid-midas --revision 11eaf7a1cf4bd70740697dbc216f98980c0aeb03 --include '*.json' pytorch_model.bin --local-dir weights/dpt
     bash scripts/metrics/xl_fetch.sh
     python -m scripts.xl.fetch
@@ -60,6 +62,7 @@ train)
     ;;
 test)
     export HF_HUB_OFFLINE=1
+    python scripts/metrics/xl.py "$sys/queue/short_prompt/results.jsonl"
     python -m scripts.xl.infer_isolated
     python -m scripts.xl.freeze lock
     python -m scripts.xl.plan unseen

@@ -1,0 +1,340 @@
+{
+  "validated": true,
+  "pairs": 4000,
+  "unique_houses": 1600,
+  "unique_layouts": 1600,
+  "unique_cameras": 4000,
+  "unique_rgb": 8000,
+  "holdout_clashes": 0,
+  "prior_near": 26,
+  "max_floor_m": 0.00024073056476159316,
+  "max_background_mm": 0,
+  "background_validity_changes": 0,
+  "near_evidence": "0254e8f16931bc621a35200c336815d892fff9e56e6e766000d84c217e7fd812",
+  "examples": [
+    "ecb9cf66-3f1a-46a1-846c-0b97406d762f_2",
+    "1180870d-3bee-467d-8ba7-ae9adb864f72_2",
+    "256dea7e-cb60-4f23-abb9-fd0104445c00_1",
+    "71afc86e-1261-4c9e-a2b0-59e0811180e3_0",
+    "833f6519-e2c7-4852-b21e-8c4069650877_0",
+    "1cd0db41-bcd9-4af7-a0be-cce5de62cc35_2"
+  ],
+  "indices": {
+    "pool": "3d23806e4be407562ee714ae5d0ea347bb32d742fa271821ea564d47021fdc46",
+    "calibration": "4a989cf0be35a1d43fa6cb44ab33848f28a2bee8766d3b8f0d62ce73f432d800",
+    "validation": "d1424a2bd8cbc7d73387e1122a633d936d0fc48800fd3a589973a3027db2105e",
+    "test": "d26b308a0b8ceeef232b389d05619ae61b8f55a68fd5964b7ac8e3ab4e580794",
+    "train": "ff12a74c4a1f063071099def8caf5cd1dc004c0e0968c34e7a16b0fc64123afc",
+    "filtered": "1c05cb2be93f89a2c48ca4568177890093f891432edb03a555001d39c79db446",
+    "preview": "86c0680be4e84057348394957b88fa26d9c26ba5816b7165bda801bcc4f3e12f",
+    "tune": "dbc52a6b0e728084c171d3a3c38dabe7df2ef9f9e94f9096c44ecc4e0b2af104",
+    "compare": "6c5be5c1c2f61bfd511b90b534d6830d10c681c39e6e8ada460817e8b6e9991f"
+  },
+  "summaries": {
+    "pool": {
+      "pairs": 2880,
+      "houses": 960,
+      "types": {
+        "MasterBedroom": 498,
+        "Bedroom": 342,
+        "LivingDiningRoom": 1332,
+        "LivingRoom": 492,
+        "SecondBedroom": 141,
+        "DiningRoom": 75
+      },
+      "mask_p0_10_50_90_100": [
+        0.0799560546875,
+        0.1501689910888672,
+        0.2531318664550781,
+        0.37041893005371096,
+        0.5482559204101562
+      ],
+      "window_x": {
+        "frames": 605,
+        "houses": 368
+      },
+      "window_y": {
+        "frames": 590,
+        "houses": 363
+      },
+      "door_x": {
+        "frames": 710,
+        "houses": 414
+      },
+      "door_y": {
+        "frames": 671,
+        "houses": 404
+      }
+    },
+    "calibration": {
+      "pairs": 120,
+      "houses": 40,
+      "types": {
+        "LivingDiningRoom": 57,
+        "Bedroom": 15,
+        "LivingRoom": 15,
+        "SecondBedroom": 12,
+        "MasterBedroom": 18,
+        "DiningRoom": 3
+      },
+      "mask_p0_10_50_90_100": [
+        0.08435821533203125,
+        0.14597434997558595,
+        0.2614154815673828,
+        0.34246826171875,
+        0.47806549072265625
+      ],
+      "window_x": {
+        "frames": 21,
+        "houses": 11
+      },
+      "window_y": {
+        "frames": 20,
+        "houses": 11
+      },
+      "door_x": {
+        "frames": 26,
+        "houses": 15
+      },
+      "door_y": {
+        "frames": 25,
+        "houses": 15
+      }
+    },
+    "validation": {
+      "pairs": 200,
+      "houses": 100,
+      "types": {
+        "LivingDiningRoom": 72,
+        "LivingRoom": 34,
+        "MasterBedroom": 46,
+        "Bedroom": 28,
+        "SecondBedroom": 12,
+        "DiningRoom": 8
+      },
+      "mask_p0_10_50_90_100": [
+        0.08418655395507812,
+        0.15951004028320315,
+        0.2655029296875,
+        0.38366127014160156,
+        0.5349960327148438
+      ],
+      "window_x": {
+        "frames": 51,
+        "houses": 37
+      },
+      "window_y": {
+        "frames": 51,
+        "houses": 37
+      },
+      "door_x": {
+        "frames": 41,
+        "houses": 29
+      },
+      "door_y": {
+        "frames": 41,
+        "houses": 29
+      }
+    },
+    "test": {
+      "pairs": 100,
+      "houses": 100,
+      "types": {
+        "SecondBedroom": 5,
+        "LivingDiningRoom": 38,
+        "MasterBedroom": 23,
+        "Bedroom": 17,
+        "LivingRoom": 12,
+        "DiningRoom": 5
+      },
+      "mask_p0_10_50_90_100": [
+        0.10058975219726562,
+        0.18018074035644532,
+        0.2687721252441406,
+        0.40161399841308604,
+        0.5452041625976562
+      ],
+      "window_x": {
+        "frames": 21,
+        "houses": 21
+      },
+      "window_y": {
+        "frames": 19,
+        "houses": 19
+      },
+      "door_x": {
+        "frames": 20,
+        "houses": 20
+      },
+      "door_y": {
+        "frames": 18,
+        "houses": 18
+      }
+    },
+    "train": {
+      "pairs": 890,
+      "houses": 518,
+      "types": {
+        "LivingRoom": 164,
+        "MasterBedroom": 210,
+        "LivingDiningRoom": 305,
+        "Bedroom": 143,
+        "SecondBedroom": 46,
+        "DiningRoom": 22
+      },
+      "mask_p0_10_50_90_100": [
+        0.08105087280273438,
+        0.16881904602050782,
+        0.2565174102783203,
+        0.3414497375488282,
+        0.511566162109375
+      ],
+      "window_x": {
+        "frames": 235,
+        "houses": 176
+      },
+      "window_y": {
+        "frames": 232,
+        "houses": 173
+      },
+      "door_x": {
+        "frames": 136,
+        "houses": 109
+      },
+      "door_y": {
+        "frames": 124,
+        "houses": 100
+      }
+    },
+    "preview": {
+      "pairs": 12,
+      "houses": 12,
+      "types": {
+        "Bedroom": 2,
+        "LivingDiningRoom": 2,
+        "LivingRoom": 2,
+        "MasterBedroom": 2,
+        "SecondBedroom": 2,
+        "DiningRoom": 2
+      },
+      "mask_p0_10_50_90_100": [
+        0.18173599243164062,
+        0.21920318603515626,
+        0.2822399139404297,
+        0.42076759338378905,
+        0.5339851379394531
+      ],
+      "window_x": {
+        "frames": 0,
+        "houses": 0
+      },
+      "window_y": {
+        "frames": 0,
+        "houses": 0
+      },
+      "door_x": {
+        "frames": 3,
+        "houses": 3
+      },
+      "door_y": {
+        "frames": 3,
+        "houses": 3
+      }
+    },
+    "tune": {
+      "pairs": 70,
+      "houses": 70,
+      "types": {
+        "Bedroom": 9,
+        "LivingRoom": 12,
+        "MasterBedroom": 18,
+        "SecondBedroom": 1,
+        "LivingDiningRoom": 30
+      },
+      "mask_p0_10_50_90_100": [
+        0.09012222290039062,
+        0.15503273010253907,
+        0.2607688903808594,
+        0.38652763366699217,
+        0.5349960327148438
+      ],
+      "window_x": {
+        "frames": 16,
+        "houses": 16
+      },
+      "window_y": {
+        "frames": 16,
+        "houses": 16
+      },
+      "door_x": {
+        "frames": 14,
+        "houses": 14
+      },
+      "door_y": {
+        "frames": 14,
+        "houses": 14
+      }
+    },
+    "compare": {
+      "pairs": 30,
+      "houses": 30,
+      "types": {
+        "LivingDiningRoom": 6,
+        "Bedroom": 5,
+        "LivingRoom": 5,
+        "MasterBedroom": 5,
+        "DiningRoom": 4,
+        "SecondBedroom": 5
+      },
+      "mask_p0_10_50_90_100": [
+        0.16536331176757812,
+        0.17853164672851562,
+        0.261566162109375,
+        0.3908687591552735,
+        0.5138320922851562
+      ],
+      "window_x": {
+        "frames": 8,
+        "houses": 8
+      },
+      "window_y": {
+        "frames": 8,
+        "houses": 8
+      },
+      "door_x": {
+        "frames": 8,
+        "houses": 8
+      },
+      "door_y": {
+        "frames": 8,
+        "houses": 8
+      }
+    }
+  },
+  "rejected": {
+    "area": 52,
+    "cut": 572,
+    "small": 240,
+    "foreground_occlusion": 429,
+    "occluded": 100,
+    "missing_main": 589,
+    "no_chair": 8
+  },
+  "code": {
+    "test_preview.py": "6b8f07a813227cc01032c9b607592b7b9c2919cdb913aac42072cae887c48821",
+    "build.py": "2af38666fbc7f8d421484a157bedc8f976b9b4455604ecb69c7f5389a1f44b3a",
+    "scene.py": "4197fbbd6f1ace64f45f959bad2073549af8011aed02f1389980fe67778af57a",
+    "render.py": "5772bf232e256833c7aea5b7fdfd43d9ff4904e33e4ed199aad5f034c4a7c8ed",
+    "preview.py": "d150aa2f78d59b85b78ff757e2825fa0626f5d4a94473f7cf15e0fed324e6875",
+    "check_holdout.py": "dbcf671ca35b04b5b96787c8a80a8a0c312398325fd678ab091c16d38ff0f93f",
+    "test_holdout.py": "021d1d5e8a9fef1c7399da3e851d05ba7b5063c26ab21f597644b3fbd099d30a",
+    "test_render.py": "4cb6a6b760545cef76d1915b0805316a0561d3bd379bcbeab93f5917451e5bdf",
+    "review.py": "66b9f34bfca47cff5e7f3932c1030ea1fc4187d191ac25d8661acee39bdd6c14",
+    "geometry.py": "9f2f4c429d0a994fe797b2024b0e741010936be2a7e3734f365dfa8d78f7a9cc",
+    "holdout.py": "5454314acaf4a87b6f9a1ae525624a92cf8a4e4d03478b758049a6d61cb4a21d",
+    "openings.py": "7122450f9a623db84019187d9b68cf24413bb9bc0cfe6afe9533d992319baa0c",
+    "validate.py": "0b07eff58359dccc8c0a00e1808c4d2c1ea1eaf4367bcb0877e667035deb9eed",
+    "test_build.py": "517f251be391b4d877274b6e1c220a94aa8e7b9db8406468bae3345bf8cea668",
+    "test_validate.py": "0749c5769abc26438851a680b995db0122500d7dbe777d214e6722f23113f22e"
+  }
+}
