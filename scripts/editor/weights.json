@@ -1,0 +1,6 @@
+{
+  "sd":["stable-diffusion-v1-5/stable-diffusion-v1-5","451f4fe16113bff5a5d2269ed5ad43b0592e9a14"],
+  "depth":["lllyasviel/control_v11f1p_sd15_depth","539f99181d33db39cf1af2e517cd8056785f0a87"],
+  "canny":["lllyasviel/control_v11p_sd15_canny","115a470d547982438f70198e353a921996e2e819"],
+  "dpt":["Intel/dpt-hybrid-midas","11eaf7a1cf4bd70740697dbc216f98980c0aeb03"]
+}
