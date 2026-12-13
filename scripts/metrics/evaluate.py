@@ -123,9 +123,18 @@ def write(stream,records):
     stream.flush()
 
 
+def wait_images(folder, modes, seconds):
+    deadline = time.monotonic() + seconds
+    while not all((folder/(k+".png")).is_file() for k in modes):
+        if time.monotonic() >= deadline:
+            raise TimeoutError(folder)
+        time.sleep(1)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("stage")
+    parser.add_argument("--wait",type=int,default=0)
     parser.add_argument("--manifest",default="validation")
     parser.add_argument("--seeds",type=int,nargs="+",default=[17])
     parser.add_argument("--modes",nargs="+",default=list("ABCD"),choices=list("ABCD"))
@@ -161,6 +170,7 @@ def main():
                     images, targets = calibration_inputs(x,row)
                 else:
                     folder = RUN/a.stage/row["id"]/str(seed)
+                    wait_images(folder,a.modes,a.wait)
                     images = {k:read(folder/(k+".png"),True) for k in a.modes}
                     targets = None
                 values = list(images.values())

@@ -191,3 +191,11 @@ def test_error_panel():
     assert image[1,0,2] > image[1,0,0]
     assert not image[0,1].any() and not image[1,1].any()
     assert not error_map(z,inv,valid,dict(scale=None,shift=None)).any()
+
+
+def test_wait(tmp_path):
+    from evaluate import wait_images
+    with pytest.raises(TimeoutError):
+        wait_images(tmp_path,["A"],0)
+    (tmp_path/"A.png").touch()
+    wait_images(tmp_path,["A"],0)

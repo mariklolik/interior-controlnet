@@ -18,7 +18,7 @@ fi
 if [ "$2" = generate ]; then
     .venv/bin/python -m scripts.editor.generate --manifest "$run/_system/$split.jsonl" --stage "$stage" --checkpoint "$ckpt" --seeds "${seeds[@]}" --depth "$depth" --canny "$canny" --modes "${modes[@]}" "${options[@]}"
 elif [ "$2" = evaluate ]; then
-    .venv/bin/python scripts/metrics/evaluate.py "$stage" --manifest "$split" --seeds "${seeds[@]}" --modes "${modes[@]}"
+    .venv/bin/python scripts/metrics/evaluate.py "$stage" --wait 240 --manifest "$split" --seeds "${seeds[@]}" --modes "${modes[@]}"
 else
     exit 2
 fi
