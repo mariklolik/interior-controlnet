@@ -31,7 +31,7 @@ def scenes(names):
 
 def layout_key(boxes):
     center = [sum(b['center_m'][i] for b in boxes) / len(boxes) for i in range(3)]
-    items = sorted((b['jid'], [round(x-y, 2) or 0 for x,y in zip(b['center_m'], center)]) for b in boxes)
+    items = sorted((str(b['jid']), [round(x-y, 2) or 0 for x,y in zip(b['center_m'], center)]) for b in boxes)
     return sha256(orjson.dumps(items)).hexdigest()
 
 
