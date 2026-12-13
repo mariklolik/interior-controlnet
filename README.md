@@ -98,9 +98,10 @@ python scripts/study/integrity.py
 python scripts/study/blind.py
 python scripts/study/gallery.py
 RECORD_REPORT=1 python scripts/study/notebook.py
+python scripts/study/pack.py
 python -m pytest -q scripts/study
 ```
 
-Для отдельной проверки экспорта на GPU после загрузки базовых весов и подготовки входов запустите `python -c 'from scripts.study.package_editor import example; example()'`. Функция соединяет `lora.safetensors` и `conv_in.safetensors` в одном редакторе и сохраняет первый кадр D из восьми входов validation в `runs/main/_system/reload.png`. Проверка отчёта сравнивает его с сохранённой генерацией. В ноутбуке есть и переключатель RUN_GPU для этого примера.
+Для отдельной проверки экспорта на GPU после загрузки базовых весов и подготовки входов запустите `python -c 'import scripts.study.package_editor as editor; editor.example()'`. Функция соединяет `lora.safetensors` и `conv_in.safetensors` в одном редакторе и сохраняет первый кадр D из восьми входов validation в `runs/main/_system/reload.png`. Проверка отчёта сравнивает его с сохранённой генерацией. В ноутбуке есть и переключатель RUN_GPU для этого примера.
 
 Пороговые значения и текст разбора в отчёте относятся к зафиксированному запуску. При изменении данных, порядка строк или моделей нужно пересмотреть калибровку и выводы. Тестовые изображения нельзя использовать для подбора параметров. Обработка реальных объявлений требует отдельного подтверждения допустимости учебного использования и контура хранения.
