@@ -22,6 +22,7 @@ from screen import classify as predict,prompts,settings
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'front'))
 from validate import fingerprint,save
+sys.path.pop(0)
 
 cv2.setNumThreads(1)
 
