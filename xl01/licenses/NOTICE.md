@@ -1,0 +1,7 @@
+# Research use only · Только для научных исследований
+
+© Tao Bao (China) Software Co., Ltd. Data sources are 3D-FRONT and 3D-FUTURE. No original datasets are included. The figures, study results and trained adapter are provided for scientific research only. No commercialisation or provision of external services. Use and redistribution require compliance with both agreements in FRONT.pdf and FUTURE.txt. Retain all notices and pass these agreements and restrictions on to every recipient.
+
+Base SDXL Inpainting 0.1 by Diffusers, based on SDXL by Stability AI. CreativeML Open RAIL++-M applies, including all restrictions in Attachment A of SDXL.md. These restrictions are binding conditions of use and redistribution of the adapter and must be passed on to recipients. This release adds trained low-rank attention updates for research on local furniture insertion. It does not redistribute the base model. The adapter is a modification by the project, without endorsement by the original authors.
+
+Перед использованием и передачей материалов изучите и соблюдайте все три соглашения. Коммерциализация и предоставление внешних сервисов запрещены. Сохраняйте атрибуцию и передавайте все условия каждому получателю. Визуализация не предназначена для проверки размеров, подтверждения фактического состояния объекта или принятия решений о покупке. Если вы не принимаете условия, не используйте материалы.
