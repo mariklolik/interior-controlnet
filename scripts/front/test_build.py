@@ -29,3 +29,10 @@ def test_rows():
     row,=index_rows('test_openings',r,'door')
     assert row['x']=='test_openings/h/0_x.png'
     assert row['focus']=='door' and row['id']=='h_0'
+
+
+def test_cursor():
+    from build import remaining
+    old=[dict(source='a',phase=0,error='no_views'),dict(source='b',phase=0)]
+    assert list(remaining(['a','b','c'],old,1))==['c']
+    assert list(remaining(['a','b','c'],old,4))==['a','c']

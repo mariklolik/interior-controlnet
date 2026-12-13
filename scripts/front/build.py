@@ -84,6 +84,11 @@ def render(archives, source, out, views, focus):
     return dict(seconds=round(time.monotonic()-start,3), peak_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024, **status)
 
 
+def remaining(sources, history, phase):
+    excluded = {a["source"] for a in history if phase < 4 or a["phase"] == phase or "error" not in a}
+    return (s for s in sources if s not in excluded)
+
+
 def assemble(root, archives, workers, pilot):
     sysdir = root/'_system'
     staging = sysdir/'staging'
@@ -96,14 +101,13 @@ def assemble(root, archives, workers, pilot):
         fcntl.flock(log, fcntl.LOCK_EX | fcntl.LOCK_NB)
         log.seek(0)
         history = [orjson.loads(line) for line in log]
-        layouts, hashes, used, accepted = set(), set(), set(), []
+        layouts, hashes, accepted = set(), set(), []
         counts = Counter()
 
         def register(row):
             if 'error' not in row:
                 hashes.update(row['hashes'])
                 layouts.add(row['layout'])
-                used.add(row['source'])
                 counts[row['phase']] += 1
                 accepted.append(row)
 
@@ -118,8 +122,7 @@ def assemble(root, archives, workers, pilot):
                 continue
             folder = root/split
             folder.mkdir(exist_ok=True)
-            excluded = {a['source'] for a in history if phases[a["phase"]][2:] == (views,focus)}
-            candidates = iter(s for s in sources if s not in used and s not in excluded)
+            candidates = remaining(sources, history, i)
             jobs = deque()
             while counts[i] < target:
                 while len(jobs) < min(workers*2, target-counts[i]+workers//2):
